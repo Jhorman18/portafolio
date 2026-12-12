@@ -23,6 +23,13 @@ const CAMPOS = [
 ];
 const VACIO = { name: '', email: '', message: '' };
 
+/** Neutraliza URLs en el eco al visitante para evitar reflective-spam en filtros de Gmail/Outlook. */
+const neutralizarUrls = (texto) =>
+  texto
+    .replace(/https?:\/\/\S+/gi, '[enlace]')
+    .replace(/\bwww\.\S+/gi, '[enlace]')
+    .slice(0, 500);
+
 /** 7.5 Contacto — "Cierre del ensamble". Envío real con EmailJS. */
 export default function Contacto() {
   const [formData, setFormData] = useState(VACIO);
@@ -30,6 +37,7 @@ export default function Contacto() {
   const [estado, setEstado] = useState('reposo'); // reposo | enviando | exito | error
   const [resumen, setResumen] = useState('');
   const [copiado, setCopiado] = useState(null);
+  const [honeypot, setHoneypot] = useState('');
   const refs = useRef({});
   const temporizadores = useRef({});
   const set = useTaller((s) => s.set);
@@ -79,6 +87,14 @@ export default function Contacto() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (estado === 'enviando') return;
+    // Honeypot anti-bots: evita que bots disparen autorrespuestas a terceros y dañen la reputación del remitente.
+    if (honeypot.trim() !== '') {
+      cambiarEstado('exito');
+      setFormData(VACIO);
+      setHoneypot('');
+      temporizadores.current.estado = setTimeout(() => cambiarEstado('reposo'), 6000);
+      return;
+    }
     const malos = Object.keys(REGLAS).filter((n) => !validar(n, formData[n]));
     if (malos.length) {
       setResumen(malos.length === 1 ? 'Revisa el campo marcado.' : `Revisa los ${malos.length} campos marcados.`);
@@ -89,10 +105,20 @@ export default function Contacto() {
     cambiarEstado('enviando');
     clearTimeout(temporizadores.current.estado);
 
-    const templateParams = {
-      name: formData.name,
-      email: formData.email,
-      message: formData.message,
+    const cleanName = formData.name.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const cleanEmail = formData.email.replace(/[\r\n\s]+/g, '').trim();
+    const cleanMessage = formData.message.trim();
+
+    const ownerParams = {
+      name: cleanName,
+      email: cleanEmail,
+      message: cleanMessage,
+    };
+
+    const clientParams = {
+      name: cleanName,
+      email: cleanEmail,
+      message: neutralizarUrls(cleanMessage),
     };
 
     try {
@@ -101,15 +127,17 @@ export default function Contacto() {
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID_OWNER,
-        templateParams,
+        ownerParams,
         EMAILJS_PUBLIC_KEY
       );
 
       // Auto-respuesta al cliente: best-effort. Si falla, el mensaje del
       // visitante ya llegó igual, así que no se le muestra error por esto.
       emailjs
-        .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID_CLIENT, templateParams, EMAILJS_PUBLIC_KEY)
-        .catch(() => {});
+        .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID_CLIENT, clientParams, EMAILJS_PUBLIC_KEY)
+        .catch((err) => {
+          if (import.meta.env.DEV) console.warn('No se pudo enviar la autorrespuesta:', err);
+        });
 
       vivo.cierre = performance.now();
       cambiarEstado('exito');
@@ -163,6 +191,18 @@ export default function Contacto() {
           {/* Móvil: imagen estática del objeto como cierre visual (§7.5) */}
           
           <form className="formulario aparecer" onSubmit={handleSubmit} noValidate aria-describedby="form-estado">
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="f-website">Sitio web</label>
+              <input
+                id="f-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             {CAMPOS.map((c) => {
               const Control = c.area ? 'textarea' : 'input';
               const error = errores[c.nombre];
