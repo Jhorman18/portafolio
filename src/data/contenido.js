@@ -31,9 +31,10 @@ export const sobreMi = {
   ],
   datos: [
     { k: 'Ubicación', v: 'Bogotá, Colombia' },
-    { k: 'Experiencia', v: '3+ años' },
+    { k: 'Experiencia', v: '3+ años (Proyección Laboral S.A.S.)' },
     { k: 'Enfoque', v: 'Full stack: interfaz, API y datos' },
-    { k: 'Formación', v: 'Técnico en Programación de Software · Tecnólogo en Análisis y Desarrollo de Software (finaliza en diciembre de 2026)' },
+    { k: 'Formación', v: 'Técnico en Programación de Software (SENA, 2024) · Tecnólogo en Análisis y Desarrollo de Software (SENA, 2024 – 2027, por certificar)' },
+    { k: 'Certificaciones', v: 'Data Science in Python (Univ. of Michigan) · Linux y SQL (Google) · Machine Learning with Python (IBM)' },
     { k: 'Idiomas', v: 'Español nativo, inglés básico (A2)' },
   ],
 };
@@ -43,16 +44,16 @@ export const servicios = [
   { n: '02', titulo: 'APIs y backend', pieza: 'apis', desc: 'Servicios sólidos y seguros que conectan todo: autenticación, roles, validación y documentación.', caps: ['Node.js', 'Express', 'JWT'] },
   { n: '03', titulo: 'Bases de datos', pieza: 'datos', desc: 'Modelos de datos claros, consultas que no se caen con el volumen y migraciones sin sustos.', caps: ['Prisma', 'MySQL', 'MariaDB'] },
   { n: '04', titulo: 'Software empresarial', pieza: 'empresarial', desc: 'Plataformas internas a medida: gestión documental, selección de personal, operación comercial.', caps: ['SaaS', 'Roles y permisos', 'Scrum'] },
-  { n: '05', titulo: 'Automatizaciones', pieza: 'automatizaciones', desc: 'Flujos que eliminan el trabajo repetitivo y conectan sistemas que antes no se hablaban.', caps: ['n8n', 'Python', 'Integraciones'] },
+  { n: '05', titulo: 'Automatizaciones', pieza: 'automatizaciones', desc: 'Flujos que eliminan el trabajo repetitivo e integran sistemas — como informes semanales automáticos con n8n que ahorran 6 horas de trabajo cada semana.', caps: ['n8n', 'Webhooks', 'Integraciones'] },
   { n: '06', titulo: 'Análisis de datos', pieza: 'analisis', desc: 'Datos limpios y reportes que sirven para decidir, no solo para mirar.', caps: ['ETL', 'Pandas', 'Dashboards'] },
 ];
 
 export const stack = [
-  { cat: 'Frontend', tec: ['React 19', 'JavaScript', 'Tailwind CSS', 'Vite'] },
-  { cat: 'Backend', tec: ['Node.js', 'Express', 'Postman'] },
-  { cat: 'Datos', tec: ['Prisma', 'MySQL', 'MariaDB', 'PostgreSQL'] },
-  { cat: 'Automatización', tec: ['Python', 'n8n', 'Pandas'] },
-  { cat: 'Flujo de trabajo', tec: ['Git', 'GitHub', 'Scrum'] },
+  { cat: 'Frontend', tec: ['React 19', 'Next.js', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5 / CSS3'] },
+  { cat: 'Backend', tec: ['Node.js', 'Express', 'APIs REST', 'JWT', 'Webhooks'] },
+  { cat: 'Datos', tec: ['SQL', 'MySQL', 'MariaDB', 'Prisma ORM', 'PostgreSQL'] },
+  { cat: 'Automatización e infra', tec: ['n8n', 'Backblaze B2 (S3)', 'Linux', 'Python'] },
+  { cat: 'Flujo de trabajo', tec: ['Git', 'Git Flow', 'GitHub', 'Scrum'] },
 ];
 
 export const metricas = [

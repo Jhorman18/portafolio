@@ -1,39 +1,40 @@
 # Jhorman Cortes — Desarrollador Full Stack en Bogotá
 
-> Jhorman Steven Cortes Lasso es un desarrollador full stack en Bogotá, Colombia, con más de 3 años de experiencia. Diseña y construye aplicaciones web, APIs y automatizaciones que empresas usan a diario. Trabaja con React, Node.js, Express, Prisma y bases de datos SQL (MySQL, MariaDB, PostgreSQL), además de Python y n8n para automatizar procesos.
+> Jhorman Steven Cortes Lasso es un desarrollador full stack en Bogotá, Colombia, con más de 3 años de experiencia construyendo software empresarial en producción, de la base de datos a la interfaz. Trabaja con React, Next.js, Node.js, Express, Prisma y bases de datos SQL (MySQL, MariaDB, PostgreSQL), además de n8n, webhooks e integraciones de APIs para automatizar procesos manuales.
 
 Disponible para proyectos y para unirse a equipos. Le gusta entender cómo funciona el negocio antes de escribir código, y quitarle a la gente el trabajo repetitivo.
 
 ## Perfil
 
 - Ubicación: Bogotá, Colombia
-- Experiencia: 3+ años; 4 sistemas en producción
+- Experiencia: 3+ años (Analista IT / Desarrollo Full Stack en Proyección Laboral S.A.S.); 4 sistemas en producción
 - Enfoque: full stack (interfaz, API y datos)
-- Formación: Técnico en Programación de Software; Tecnólogo en Análisis y Desarrollo de Software (finaliza en diciembre de 2026)
+- Formación: Técnico en Programación de Software (SENA, abril 2024); Tecnólogo en Análisis y Desarrollo de Software (SENA, nov. 2024 – 2027, por certificar)
+- Certificaciones: Introduction to Data Science in Python (University of Michigan / Coursera, enero 2025); Linux y SQL (Google / Coursera, enero 2025); Machine Learning with Python (IBM / Coursera, mayo 2024)
 - Idiomas: español nativo, inglés básico (A2)
-- Forma de trabajo: Scrum, entregas cortas y visibles, soporte después de salir a producción
+- Forma de trabajo: Scrum, Git Flow, entregas cortas y visibles, soporte después de salir a producción
 
 ## Servicios
 
-- Interfaces web: React, diseño responsive, accesibilidad
-- APIs y backend: Node.js, Express, autenticación JWT, roles
-- Bases de datos: Prisma, MySQL, MariaDB, PostgreSQL
-- Software empresarial a medida: gestión documental, selección de personal, operación comercial
-- Automatizaciones: n8n, Python, integraciones entre sistemas
+- Interfaces web: React, Next.js, Tailwind CSS, diseño responsive, accesibilidad
+- APIs y backend: Node.js, Express, APIs REST, autenticación JWT, webhooks, roles
+- Bases de datos: SQL, Prisma ORM, MySQL, MariaDB, PostgreSQL
+- Software empresarial a medida: gestión documental, selección y contratación de personal, firma electrónica, operación comercial
+- Automatizaciones: n8n (informes semanales automáticos que ahorran ~6 horas/semana), Python, integraciones entre sistemas
 - Análisis de datos: ETL, Pandas, dashboards
 
 ## Proyectos
 
-- HireFlow (2023 – hoy): ATS de selección y reclutamiento con roles para Selección, Comercial y Administración. Reemplazó 7 archivos de Excel. React 19, Node.js, Express, MySQL, Prisma.
-- File Manager Enterprise (2026 – hoy): gestor documental en la nube con JWT, permisos por rol y auditoría de descargas. React, Node.js, Prisma, MySQL, Backblaze B2.
-- EvaMailer (2025 – hoy): envío masivo de correos desde Excel, editor HTML y seguimiento de aperturas. Nació en Python (2024) y se migró a Next.js (2025).
+- HireFlow (2023 – hoy): plataforma de selección y contratación usada por 46 usuarios (selección, contratación, administración y clientes). Incluye generador de contratos sobre plantillas Word editables (OnlyOffice) e integración con API de ZapSign y webhooks para firma electrónica y archivado automático. React 19, Node.js, Express, Prisma, MySQL.
+- File Manager Enterprise (2026 – hoy): gestor documental para 65 usuarios con almacenamiento compatible con S3 (Backblaze B2), autenticación JWT, permisos granulares por rol/área/alcance/tipo de documento y seguimiento de plazos de carga. React, Node.js, Express, Prisma, MySQL, Backblaze B2.
+- EvaMailer (2025 – hoy): envío masivo de correos personalizados desde Excel en lotes de 390 con adjuntos, editor HTML, rastreo de apertura y reportes. Next.js, Nodemailer, MySQL.
 - Proyección Laboral S.A.S. (2025): sitio corporativo de una empresa de recursos humanos. Next.js, Tailwind CSS, VPS. https://www.proyeccionlaboral.com/
-- Optilux Manager (2026): gestión para ópticas con inventario, pacientes, citas, carrito de venta y pedidos de laboratorio. React, Node.js, PostgreSQL.
+- Optilux Manager (2026): proyecto académico de aplicación web para ópticas con catálogo, agendamiento de exámenes, carrito de venta y seguimiento de órdenes de laboratorio. React, Node.js, Express, PostgreSQL.
 
 ## Contacto
 
-- Portafolio: https://portafolio-ten-zeta.vercel.app/
+- Portafolio: https://jhormancortes.vercel.app/
 - Correo: jhormanc150@gmail.com
 - LinkedIn: https://www.linkedin.com/in/jhorman-cortes/
 - GitHub: https://github.com/Jhorman18
-- CV (PDF): https://portafolio-ten-zeta.vercel.app/cv_Jhorman_Cortes.pdf
+- CV (PDF): https://jhormancortes.vercel.app/cv_Jhorman_Cortes.pdf
