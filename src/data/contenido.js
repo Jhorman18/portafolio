@@ -33,7 +33,7 @@ export const sobreMi = {
     { k: 'Ubicación', v: 'Bogotá, Colombia' },
     { k: 'Experiencia', v: '3+ años (Proyección Laboral S.A.S.)' },
     { k: 'Enfoque', v: 'Full stack: interfaz, API y datos' },
-    { k: 'Formación', v: 'Técnico en Programación de Software (SENA, 2024) · Tecnólogo en Análisis y Desarrollo de Software (SENA, 2024 – 2027, por certificar)' },
+    { k: 'Formación', v: 'Técnico en Programación de Software (SENA, 2024) · Tecnólogo en Análisis y Desarrollo de Software (SENA, nov. 2024 – dic. 2026, formación finalizada, certificado en trámite)' },
     { k: 'Certificaciones', v: 'Data Science in Python (Univ. of Michigan) · Linux y SQL (Google) · Machine Learning with Python (IBM)' },
     { k: 'Idiomas', v: 'Español nativo, inglés básico (A2)' },
   ],

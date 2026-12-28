@@ -9,7 +9,7 @@ Disponible para proyectos y para unirse a equipos. Le gusta entender cómo funci
 - Ubicación: Bogotá, Colombia
 - Experiencia: 3+ años (Analista IT / Desarrollo Full Stack en Proyección Laboral S.A.S.); 4 sistemas en producción
 - Enfoque: full stack (interfaz, API y datos)
-- Formación: Técnico en Programación de Software (SENA, abril 2024); Tecnólogo en Análisis y Desarrollo de Software (SENA, nov. 2024 – 2027, por certificar)
+- Formación: Técnico en Programación de Software (SENA, abril 2024); Tecnólogo en Análisis y Desarrollo de Software (SENA, nov. 2024 – dic. 2026, formación finalizada, certificado en trámite)
 - Certificaciones: Introduction to Data Science in Python (University of Michigan / Coursera, enero 2025); Linux y SQL (Google / Coursera, enero 2025); Machine Learning with Python (IBM / Coursera, mayo 2024)
 - Idiomas: español nativo, inglés básico (A2)
 - Forma de trabajo: Scrum, Git Flow, entregas cortas y visibles, soporte después de salir a producción
