@@ -16,7 +16,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export default function Inicio() {
   const pista = useRef(null);
   const texto = useRef(null);
-  const escritorio = useMediaQuery('(min-width: 834px)');
+  const escritorio = useMediaQuery('(min-width: 1024px)');
   const reducido = useReducedMotion();
   const conScrub = escritorio && !reducido;
   useGSAP(() => {

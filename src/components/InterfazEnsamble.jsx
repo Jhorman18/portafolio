@@ -22,8 +22,16 @@ export default function InterfazEnsamble() {
       // Entrada: las piezas llegan una tras otra (≈1,8 s en total).
       const entrada = entradaLista ? 1 : limitar((ahora - inicio) / 1800);
       // Salida: al bajar, las piezas se separan en orden inverso.
-      const recorrido = innerWidth < 834 ? 420 : Math.max(1, (hero?.offsetHeight || innerHeight) - innerHeight) * .75;
-      const salida = reducido ? 0 : limitar(scrollY / recorrido);
+      // En celular y tablet la interfaz va debajo del texto: se desarma según su propia posición.
+      let salida = 0;
+      if (!reducido) {
+        if (innerWidth < 1024) {
+          const r = el.getBoundingClientRect();
+          salida = limitar((innerHeight * .3 - r.top) / Math.max(1, r.height * .9));
+        } else {
+          salida = limitar(scrollY / (Math.max(1, (hero?.offsetHeight || innerHeight) - innerHeight) * .75));
+        }
+      }
 
       partes.forEach((pieza, i) => {
         const llegada = suave(limitar((entrada - i * .13) / .48));
@@ -45,15 +53,22 @@ export default function InterfazEnsamble() {
       raf = entradaLista ? 0 : requestAnimationFrame(pintar);
     };
 
-    const alMover = () => { if (!raf) raf = requestAnimationFrame(pintar); };
-    const arrancar = setTimeout(() => { inicio = performance.now(); raf = requestAnimationFrame(pintar); }, reducido ? 0 : 350);
+    const alMover = () => { if (!raf && inicio) raf = requestAnimationFrame(pintar); };
+    let arrancar = 0, visor = null;
+    const empezar = () => { arrancar = setTimeout(() => { inicio = performance.now(); raf = requestAnimationFrame(pintar); }, reducido ? 0 : 350); };
+    // Si arranca fuera de pantalla (celular y tablet), se arma cuando el visitante llega a ella.
+    if (reducido || el.getBoundingClientRect().top < innerHeight * .85) empezar();
+    else {
+      visor = new IntersectionObserver(([e]) => { if (e.isIntersecting) { visor.disconnect(); visor = null; empezar(); } }, { threshold: .25 });
+      visor.observe(el);
+    }
     // Antes de arrancar: todo desarmado (o armado con movimiento reducido).
     if (!reducido) partes.forEach((p, i) => { const [rx, ry, g] = rumbos[i % rumbos.length]; p.style.opacity = '.15'; p.style.transform = `translate3d(${rx * 150}px,${ry * 150}px,0) rotate(${g}deg) scale(.94)`; });
 
     window.addEventListener('scroll', alMover, { passive: true });
     window.addEventListener('resize', alMover);
     return () => {
-      clearTimeout(arrancar); cancelAnimationFrame(raf);
+      clearTimeout(arrancar); cancelAnimationFrame(raf); visor?.disconnect();
       window.removeEventListener('scroll', alMover);
       window.removeEventListener('resize', alMover);
     };

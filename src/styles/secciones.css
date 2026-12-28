@@ -229,7 +229,9 @@ main, .pie-sitio { position: relative; z-index: var(--z-contenido); }
 .detalle-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
 .detalle-cerrar { position: absolute; top: 10px; right: var(--margen); z-index: 3; padding-inline: 12px; margin-right: -12px; opacity: 0; transition: opacity var(--dur-md) var(--ease-out); background: color-mix(in srgb, var(--bg) 80%, transparent); border-radius: var(--r-input); }
 .detalle.is-abierto .detalle-cerrar { opacity: 1; }
-.detalle-cuerpo { padding-top: 88px; padding-bottom: 96px; display: grid; gap: 64px; }
+.detalle-cuerpo { padding-top: 88px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; }
+.detalle-cuerpo > *, .det-galeria > * { min-width: 0; }
+.det-galeria .pantalla.grande { max-width: 100%; }
 .det-in { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-md) var(--ease-out), transform var(--dur-md) var(--ease-out); }
 .detalle.is-contenido .det-in { opacity: 1; transform: none; }
 .detalle.is-contenido .det-in:nth-child(2) { transition-delay: 60ms; }
@@ -241,7 +243,8 @@ main, .pie-sitio { position: relative; z-index: var(--z-contenido); }
 .det-meta { display: flex; flex-wrap: wrap; gap: 16px 40px; padding-top: 16px; border-top: 1px solid var(--line); margin-top: 8px; }
 .det-meta > div { display: grid; gap: 4px; }
 .det-meta dt { color: var(--text-muted); }
-.det-meta dd { font-size: 15px; font-family: var(--f-texto); letter-spacing: 0; }
+.det-meta dd { font-size: 15px; font-family: var(--f-texto); letter-spacing: 0; overflow-wrap: anywhere; }
+.det-meta > div { min-width: 0; }
 .det-galeria { display: grid; gap: 16px; }
 .det-galeria .pantalla.grande img { transition: opacity var(--dur-sm) linear; }
 .det-galeria .controles { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -275,6 +278,13 @@ main, .pie-sitio { position: relative; z-index: var(--z-contenido); }
   .det-arq .cab, .det-arq ol, .det-arq .stack-det { grid-column: 1 / -1; }
   .detalle-cuerpo { gap: 48px; }
   .miniaturas button { width: 96px; }
+  .detalle-cuerpo { padding-top: 72px; padding-bottom: 72px; }
+  .det-meta { gap: 16px 28px; }
+  .det-arq ol li { grid-template-columns: 36px minmax(0, 1fr); }
+  .det-nav { flex-wrap: wrap; }
+  .det-galeria .flechas { margin-left: 0; }
+  .det-galeria .controles { justify-content: space-between; }
+  .miniaturas { order: 3; flex-basis: 100%; }
 }
 
 /* ---------- 7.5 Contacto ---------- */
